@@ -1,48 +1,40 @@
-# 🚀 Hybrid Strategy & Engineering Portfolio | Astro Framework
+# Portafolio de Comunicación y Proyectos
 
-This is the technical core of my professional portfolio, architected under **Senior Frontend standards**. It demonstrates a highly scalable, content-driven structure optimized for performance, SEO, and deep integration between multimedia storytelling and modern web technology.
+Sitio profesional construido con Astro y componentes híbridos Astro/React. Presenta experiencia en comunicación, producción multimedia, estrategia y desarrollo web mediante una landing, un currículum y páginas de casos de estudio.
 
-## 📁 Architectural Structure
+## Secciones y rutas
 
-```text
-/
-├── src/
-│   ├── assets/             # Optimized static resources (Cloudinary-ready)
-│   │   ├── images/         # Processed assets via Astro Image
-│   │   └── styles/         # Tailwind CSS Layers & Design Tokens
-│   ├── components/         # Atomic UI components (Astro & React)
-│   │   ├── common/         # Cross-functional UI (Buttons, Chips, Icons)
-│   │   ├── layout/         # Core Structure: Navbar, Footer, Bento Grids
-│   │   └── ui/             # Atomic design components (Shadcn-inspired)
-│   ├── content/            # Data Layer: MDX Project Case Studies
-│   │   ├── projects/       # Narrative & Technical documentation
-│   │   └── config.ts       # Content Collections Schema (Zod Validation)
-│   ├── layouts/            # Base HTML Structures with SEO Meta-tags
-│   ├── lib/                # External libraries & Business logic
-│   ├── pages/              # File-based routing (Astro App Router)
-│   ├── types/              # Strict TypeScript Definitions
-│   └── utils/              # Pure auxiliary functions
-├── public/                 # Static direct assets (Resume PDF, Favicons)
-├── astro.config.mjs        # Main Astro configuration & Integrations
-└── tailwind.config.mjs     # Custom Design System configuration
+- `/`: portada con hero, casos destacados, habilidades, galería de campo, perfil y contacto.
+- `/resume`: currículum web con estilos de impresión.
+- `/projects/[id]`: páginas estáticas generadas desde la colección de proyectos, con contexto, reto, solución, estrategia, tecnología e impacto.
 
-✨ Core Engineering Features
-Content Collections & Zod: Robust data management with strict schema validation for project case studies and metadata.
+Los casos se escriben como archivos Markdown/MDX en `src/content/projects/`; la colección valida sus metadatos en `src/content.config.ts`. La colección `blog` también tiene un esquema de contenido, con un artículo de ejemplo.
 
-Dynamic MDX Integration: Leveraging MDX to blend high-end visual storytelling with interactive React components.
+## Tecnologías
 
-SEO-First Architecture: Integrated BaseLayout handling Meta Tags, Open Graph, and Social Visibility out of the box.
+Astro 6, React, TypeScript, MDX y Tailwind CSS v4.
 
-Strict Type Safety: Full TypeScript implementation for error-free development and maintainable codebases.
+## Desarrollo y build
 
-Performance Optimized: Native use of <Image /> component and zero-JS islands architecture for maximum Core Web Vitals scores.
+```bash
+npm ci
+npm run dev
+```
 
-🛠️ Development Workflow
-Command	Action
-npm run dev	Starts the high-speed Vite development server
-npm run build	Compiles a production-ready static site
-npm run preview	Previews the production build locally
-📄 Professional Purpose
-This repository is more than a portfolio; it is a demonstration of Technical Communication. It showcases how to translate complex field operations—like the UN Flagship and Earthshot Prize narratives—into a high-performance digital ecosystem.
+Comandos adicionales:
 
-Architected & Developed by Jean Pierre Salguero
+```bash
+npm run build
+npm run preview
+npm run sync-design
+```
+
+`npm run sync-design` lee los tokens marcados en `contexto.md` y actualiza fuentes y variables de diseño en `BaseLayout.astro` y `global.css`. Revisa el diff después de ejecutar el script.
+
+## Diseño y contenido
+
+- Componentes de inicio y navegación: `src/components/portfolio/`.
+- Layout y estilos globales: `src/layouts/` y `src/assets/styles/`.
+- Colecciones: `src/content/blog/` y `src/content/projects/`.
+- El formulario de contacto está integrado con Formspree; revisa su configuración en `ContactCTA` antes de cambiar el destino.
+- El archivo `contexto.md` documenta las secciones y los tokens visuales editables.
